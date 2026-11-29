@@ -29,6 +29,8 @@
     silentSDDM.url = "github:uiriansan/SilentSDDM";
     silentSDDM.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-packages.url = "github:DanielTallon/nix-packages";
+
     niri-flake.url = "github:epireyn/niri-flake";
 
     noctalia.url = "github:noctalia-dev/noctalia";
