@@ -67,6 +67,9 @@
     nix-xilinx.url = "github:MIT-OpenCompute/xilinx-flake";
     nix-xilinx.inputs.nixpkgs.follows = "nixpkgs";
 
+    wivrn.url = "github:WiVRn/WiVRn/v26.11";
+    wivrn.inputs.nixpkgs.follows = "nixpkgs";
+
     encore.url = "github:Rumrobot/encore/feat/nix-flake";
     encore.inputs.nixpkgs.follows = "nixpkgs";
 

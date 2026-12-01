@@ -1,5 +1,6 @@
 {
   delib,
+  inputs,
   pkgs,
   lib,
   config,
@@ -7,6 +8,8 @@
   ...
 }: let
   nvidia = config.hardware.nvidia.enabled;
+
+  wivrn = inputs.wivrn.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
   delib.module {
     name = "programs.gaming.wivrn";
@@ -16,23 +19,26 @@ in
     nixos.ifEnabled = {
       services.wivrn = {
         enable = true;
-        package =
-          if nvidia
-          then pkgs.wivrn.override {cudaSupport = true;}
-          else pkgs.wivrn;
+        package = wivrn.override {
+          cudaSupport = nvidia;
+        };
         openFirewall = true;
         steam.importOXRRuntimes = true;
         highPriority = true;
         autoStart = true;
 
+        monadoEnvironment = {
+          # https://vronlinux.org/docs/distros/nixos/#monado
+          U_PACING_APP_MIN_MARGIN_MS = "5";
+        };
+
         config = {
           enable = true;
-          json.encoder = {
-            encoder =
-              if nvidia
-              then "nvenc"
-              else "vaapi";
-            codec = "h264";
+          json = {
+            encoder = {
+              encoder = "vulkan";
+              codec = "h264";
+            };
           };
         };
       };

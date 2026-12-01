@@ -20,6 +20,8 @@ delib.module {
     };
 
     programs.gamescope.enable = true;
+
+    boot.kernelModules = ["ntsync"];
   };
 
   home.ifEnabled = {myconfig, ...}: {
@@ -29,6 +31,11 @@ delib.module {
       enable = true;
 
       apps = {
+        "620980" = {
+          name = "Beat Saber";
+          env.DXVK_CONFIG = "dxgi.syncInterval = 0";
+        };
+
         "526870" = {
           name = "Satisfactory";
           env = {
