@@ -123,6 +123,9 @@ in
               "keyboard.dispatch" = "keyCode";
               "editor.defaultFormatter" = "esbenp.prettier-vscode";
 
+              "git.blame.editorDecoration.enabled" = true;
+              "git.blame.statusBarItem.enabled" = true;
+
               "nix.enableLanguageServer" = true;
               "nix.serverPath" = "nil";
               "nix.serverSettings" = {
