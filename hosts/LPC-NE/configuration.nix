@@ -87,7 +87,7 @@ delib.host {
 
       gaming = {
         elitedangerous.enable = true;
-        wivrn.enable = false;
+        wivrn.enable = true;
       };
     };
   };
