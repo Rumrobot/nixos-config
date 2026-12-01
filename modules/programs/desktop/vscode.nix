@@ -81,10 +81,14 @@ in
               svelte.svelte-vscode
               bradlc.vscode-tailwindcss
               dbaeumer.vscode-eslint
+              oxc.oxc-vscode
+              vitest.explorer
+              lokalise.i18n-ally
             ])
             ++ (lib.optionals dev.android.enable [
               dart-code.dart-code
               dart-code.flutter
+              lokalise.i18n-ally
             ])
             ++ (lib.optionals dev.java.enable [
               vscjava.vscode-java-pack
