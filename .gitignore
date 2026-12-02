@@ -3,3 +3,7 @@
 .idea
 
 .worktrees/
+
+# Outputs
+result
+*.qcow2
