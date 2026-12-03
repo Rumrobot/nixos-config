@@ -3,7 +3,33 @@ Inspiration:
 - https://github.com/yunfachi/nix-config
 - https://github.com/mzonski/nixos-config
 
-This [NixOS](https://nixos.org/) configuration uses [Denix](https://github.com/yunfachi/denix).
+This [NixOS](https://nixos.org/) configuration uses [den](https://github.com/denful/den).
+
+## Usage
+
+```console
+# default action is build
+nix run .#igloo
+
+# pass any other nh action
+nix run .#igloo -- switch
+```
+
+### Updating
+
+```console
+# flake.nix
+nix run .#write-flake
+
+# flake inputs
+nix flake update
+```
+
+## Testing
+
+```console
+nix run .#vm
+```
 
 ## TODO
 - VPN + noctalia plugin
