@@ -29,6 +29,7 @@ in
       boot.kernelParams = [
         "quiet"
         "splash"
+        "plymouth.use-simpledrm"
       ];
       boot.consoleLogLevel = 0;
     };
