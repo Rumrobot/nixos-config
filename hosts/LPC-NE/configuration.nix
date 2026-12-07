@@ -40,6 +40,8 @@ delib.host {
   ];
 
   myconfig = {
+    overlays.nix-cachyos-kernel.enable = true;
+
     boot = {
       loader = "grub";
       windows = {
@@ -94,6 +96,8 @@ delib.host {
 
   nixos = {
     hardware.enableRedistributableFirmware = true;
+
+    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
 
     # mbwol
     boot.loader.grub.extraConfig = ''

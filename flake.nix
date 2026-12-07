@@ -19,6 +19,10 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
+    # Do not override its nixpkgs input, otherwise there can be mismatch between
+    # patches and kernel version
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
     awww.url = "git+https://codeberg.org/LGFae/awww";
 
     stylix.url = "github:nix-community/stylix";
