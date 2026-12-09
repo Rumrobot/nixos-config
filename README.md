@@ -1,37 +1,49 @@
 # Rumrobot's nixos-config
-Inspiration:
+
+My [NixOS](https://nixos.org/) configuration, built with [den](https://github.com/denful/den). It previously used [Denix](https://github.com/yunfachi/denix).
+
+## Inspiration
+
+Much of the groundwork comes from these Denix configs:
+
 - https://github.com/yunfachi/nix-config
 - https://github.com/mzonski/nixos-config
 
-This [NixOS](https://nixos.org/) configuration uses [den](https://github.com/denful/den).
+The current den structure is heavily inspired by:
+
+- https://github.com/Gwenodai/nixos
+- https://tangled.org/quasigod.xyz/nixconfig
 
 ## Usage
 
 ```console
-# default action is build
-nix run .#igloo
+# build a host (default nh action)
+nix run .#NVM-NE
 
 # pass any other nh action
-nix run .#igloo -- switch
+nix run .#NVM-NE -- switch
 ```
 
 ### Updating
 
 ```console
-# flake.nix
+# regenerate flake.nix
 nix run .#write-flake
 
-# flake inputs
+# update flake inputs
 nix flake update
 ```
 
-## Testing
+### Testing
+
+Boot the NVM-NE config in a QEMU VM:
 
 ```console
 nix run .#vm
 ```
 
 ## TODO
+
 - VPN + noctalia plugin
 - syncthing
     - opnix device uuid's setup
@@ -47,9 +59,8 @@ nix run .#vm
     - enable plugins (svelte, ...)
     - nix formatter fix
     - auto suggestions inconsistency
-    - new nix file in nixos-config template with name completion from path
-    - general delib templates
-        - singleEnable and manual enable delib templates
+    - general den templates
+        - new nix file in nixos-config template with name completion from path
     - fix: "Request textDocument/documentSymbol failed" and "Request textDocument/formatting failed"
 - llm
     - fix AGENTS.md
