@@ -9,6 +9,7 @@ in
   den.aspects.${hostName} = {
     includes = with den.aspects; [
       system-type.desktop
+      feature.dev
     ];
 
     nixos.system.stateVersion = "25.05";
