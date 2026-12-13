@@ -8,10 +8,10 @@ in
 
   den.aspects.${hostName} = {
     includes = with den.aspects; [
-      system-type.basic
+      system-type.desktop
     ];
 
     nixos.system.stateVersion = "25.05";
-    homeManager.home.stateVersion = "25.05";
+    provides.to-users.homeManager.home.stateVersion = "25.05";
   };
 }

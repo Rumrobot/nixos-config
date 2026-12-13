@@ -1,7 +1,7 @@
 { inputs, ... }: {
   den.aspects.NVM-NE.nixos = { lib, ... }: {
     virtualisation.vmVariant = {
-      # locale enables timesyncd, qemu-vm uses the host clock
+      # the VM takes its clock from the host
       services.timesyncd.enable = lib.mkForce false;
       virtualisation = {
         memorySize = 8192;
