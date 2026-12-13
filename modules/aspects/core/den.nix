@@ -7,6 +7,6 @@
   flake-file.inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     den.url = "github:denful/den";
-    flake-file.url = "github:vic/flake-file";
+    flake-file.url = "github:denful/flake-file";
   };
 }
