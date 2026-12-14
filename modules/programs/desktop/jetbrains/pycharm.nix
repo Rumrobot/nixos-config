@@ -12,5 +12,5 @@ delib.module {
       enable = boolOption (host.guiFeatured && host.developmentFeatured && myconfig.programs.development.python.enable);
     });
 
-  home.ifEnabled.home.packages = [pkgs.jetbrains.pycharm];
+  home.ifEnabled.home.packages = [pkgs.pycharm];
 }

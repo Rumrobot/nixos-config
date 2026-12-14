@@ -9,5 +9,5 @@ delib.module {
 
   options = delib.singleEnableOption (host.guiFeatured && host.developmentFeatured);
 
-  home.ifEnabled.home.packages = [pkgs.jetbrains.webstorm];
+  home.ifEnabled.home.packages = [pkgs.webstorm];
 }
